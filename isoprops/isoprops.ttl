@@ -265,6 +265,11 @@ isoprops:Dictionary
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:cardinality 1 ;
+      owl:onProperty dc:creator ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality 1 ;
       owl:onProperty dc:description ;
     ] ;
   rdfs:subClassOf [
@@ -308,6 +313,11 @@ isoprops:DictionaryReferenceDocument
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:cardinality 1 ;
+      owl:onProperty dc:title ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality 1 ;
       owl:onProperty isoprops:hasPropertyGroupReference ;
     ] ;
 .
@@ -321,6 +331,11 @@ isoprops:DictionarySubset
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:cardinality 1 ;
+      owl:onProperty dc:creator ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality 1 ;
       owl:onProperty dc:description ;
     ] ;
   rdfs:subClassOf [
@@ -331,7 +346,7 @@ isoprops:DictionarySubset
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:cardinality 1 ;
-      owl:onProperty dcat:accessURL ;
+      owl:onProperty dc:type ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
@@ -481,13 +496,13 @@ isoprops:GroupOfProperties
       rdf:type owl:Restriction ;
       owl:minQualifiedCardinality 1 ;
       owl:onDataRange xsd:string ;
-      owl:onProperty isoprops:hasNameInLanguage ;
+      owl:onProperty isoprops:hasVisualRepresentation ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:minQualifiedCardinality 1 ;
       owl:onDataRange xsd:string ;
-      owl:onProperty isoprops:hasVisualRepresentation ;
+      owl:onProperty isoprops:nameInLanguage ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
@@ -791,6 +806,12 @@ isoprops:Property
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
+      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onClass isoprops:BoundaryValue ;
+      owl:onProperty isoprops:hasBoundary ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
       owl:minQualifiedCardinality 1 ;
       owl:onClass isoprops:GroupOfProperties ;
       owl:onProperty isoprops:hasGroupOfProperties ;
@@ -811,7 +832,7 @@ isoprops:Property
       rdf:type owl:Restriction ;
       owl:minQualifiedCardinality 1 ;
       owl:onDataRange xsd:string ;
-      owl:onProperty isoprops:hasNameInLanguage ;
+      owl:onProperty isoprops:nameInLanguage ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
@@ -824,12 +845,6 @@ isoprops:Property
       owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
       owl:onDataRange qudt:QuantityKind ;
       owl:onProperty isoprops:hasPhysicalQuantity ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:onClass isoprops:BoundaryValue ;
-      owl:onProperty isoprops:hasBoundary ;
-      owl:qualifiedCardinality 1 ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
@@ -1319,6 +1334,7 @@ isoprops:hasDictionarySubset
   rdfs:label "has dictionary subset" ;
   rdfs:label "hat Teilmenge eines Katalogs"@de-DE ;
   rdfs:range isoprops:DictionarySubset ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
   rdfs:subPropertyOf dcat:dataset ;
 .
 isoprops:hasDigitalFormat
@@ -1335,6 +1351,20 @@ Precision is the number of significant digits""" ;
   skos:scopeNote "PA037" ;
   isoprops:code "PA037" ;
   isoprops:code "PA037"@de-DE ;
+.
+isoprops:hasDimension
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "Im Falle" ;
+  rdfs:comment "In the case of a physical quantity, the dimension according to ISO 80000 (all parts), this attribute allows the dimension to be machine-readable; since all physical quantities are derived from 7 base quantities, it is specified by listing the base dimensions with the corresponding exponents (as rational numbers) in the following order, separated by a space"@en ;
+  rdfs:domain isoprops:Property ;
+  rdfs:label "has dimension"@en-US ;
+  rdfs:label "hat Dimension"@de-DE ;
+  rdfs:range qudt:Dimensionvector ;
+  rdfs:seeAlso unit:UNITLESS ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
+  skos:scopeNote "PA028" ;
+  isoprops:code "PA028" ;
+  isoprops:code "PA028"@de-DE ;
 .
 isoprops:hasExternalDictionary
   rdf:type owl:ObjectProperty ;
@@ -1392,22 +1422,6 @@ isoprops:hasGroupOfProperties
   skos:scopeNote "PA021" ;
   isoprops:code "PA021" ;
   isoprops:code "PA021"@de-DE ;
-.
-isoprops:hasNameInLanguage
-  rdf:type owl:DatatypeProperty ;
-  rdfs:comment """List of pairs (property name and language)
-This attribute can be used to add synonyms for different domains""" ;
-  rdfs:comment """Liste von Paaren (Name des Merkmals und Sprache)
-Dieses Attribut kann verwendet werden, um Synonyme fuer verschiedene Domaenen hinzuzufuegen"""@de-DE ;
-  rdfs:domain isoprops:GroupOfProperties ;
-  rdfs:domain isoprops:Property ;
-  rdfs:label "Name in Sprache N"@de-DE ;
-  rdfs:label "Name in language N" ;
-  rdfs:range rdf:langString ;
-  rdfs:subPropertyOf owl:topDataProperty ;
-  skos:scopeNote "PA016/GA016" ;
-  isoprops:code "PA016/GA016" ;
-  isoprops:code "PA016/GA016"@de-DE ;
 .
 isoprops:hasParameterOfTheDynamicProperty
   rdf:type owl:ObjectProperty ;
@@ -1625,6 +1639,22 @@ isoprops:methodOfMeasurement
   skos:scopeNote "PA029" ;
   isoprops:code "PA029" ;
   isoprops:code "PA029"@de-DE ;
+.
+isoprops:nameInLanguage
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment """List of pairs (property name and language)
+This attribute can be used to add synonyms for different domains""" ;
+  rdfs:comment """Liste von Paaren (Name des Merkmals und Sprache)
+Dieses Attribut kann verwendet werden, um Synonyme fuer verschiedene Domaenen hinzuzufuegen"""@de-DE ;
+  rdfs:domain isoprops:GroupOfProperties ;
+  rdfs:domain isoprops:Property ;
+  rdfs:label "Name in Sprache N"@de-DE ;
+  rdfs:label "Name in language N" ;
+  rdfs:range rdf:langString ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  skos:scopeNote "PA016/GA016" ;
+  isoprops:code "PA016/GA016" ;
+  isoprops:code "PA016/GA016"@de-DE ;
 .
 isoprops:nameOfTheDefiningValues
   rdf:type owl:DatatypeProperty ;
