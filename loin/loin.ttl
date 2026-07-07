@@ -202,6 +202,85 @@ loin:Codification
   rdfs:label "Codification of an item in a breakdown structure"@en ;
   vs:term_status "stable" ;
 .
+loin:CoordinateReferenceSystem
+  rdf:type owl:Class ;
+  rdfs:comment "Type to describe the coordinate reference system to be used by the information provider."@en ;
+  rdfs:label "Coordinate Reference System"@en ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass loin:Datum ;
+      owl:onProperty loin:hasVerticalDatum ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasVerticalDatum ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass loin:Datum ;
+      owl:onProperty loin:hasDatum ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange [
+          rdf:type rdfs:Datatype ;
+          owl:oneOf (
+              "NotRequired"
+              "ProjectedCRS"
+              "EngineeringCRS"
+              "GeographicCRS"
+            ) ;
+        ] ;
+      owl:onProperty loin:coordinateReferenceSystem ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+.
+loin:Datum
+  rdf:type owl:Class ;
+  rdfs:comment "Datum as defined in ISO 19111; name contains a WKT2 or EPSG string, or a local project-specific name"@en ;
+  rdfs:label "datum"@en ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasType ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:nameInLanguage ;
+    ] ;
+.
+loin:DatumRegistryReference
+  rdf:type owl:Class ;
+  rdfs:comment "Any geodetic registry following ISO 19127:2019 is valid. Common examples are EPSG for defining the datum and WKT2 (according to ISO 19162:2019)"@en ;
+  rdfs:label "datum registry reference"@en ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:nameInLanguage ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty <https://w3id.org/tempo#hasReferenceType> ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:descriptionInLanguage ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty <https://w3id.org/tempo#hasReferenceType> ;
+    ] ;
+.
 loin:Detail
   rdf:type owl:Class ;
   rdfs:comment "Detail as a geometrical information specification for information need according to ISO 7817-3"@en ;
@@ -327,6 +406,30 @@ loin:Functional
   rdfs:comment "An example of breakdown structure type according to BS EN 17412-1 (2020)"@en ;
   rdfs:label "Functional structure"@en ;
   vs:term_status "stable" ;
+.
+loin:GeoReferencing
+  rdf:type owl:Class ;
+  rdfs:comment "TBD" ;
+  rdfs:label "Geo Referencing"@en ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass loin:CoordinateReferenceSystem ;
+      owl:onProperty loin:hasCoordinateReferenceSystem ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onClass loin:CoordinateReferenceSystem ;
+      owl:onProperty loin:hasCoordinateReferenceSystem ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onClass loin:ModelCoordinateSystem ;
+      owl:onProperty loin:hasModelCoordinateSystem ;
+    ] ;
 .
 loin:GeometricalInformation
   rdf:type owl:Class ;
@@ -469,7 +572,7 @@ loin:LevelOfInformationNeed
   rdfs:subClassOf owl:Thing ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:maxCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:minCardinality "1"^^xsd:nonNegativeInteger ;
       owl:onProperty loin:hasSpecification ;
     ] ;
 .
@@ -497,6 +600,80 @@ loin:Manual
   rdfs:comment "Documents such as maintenance and user manuals according to notes of BS EN 17412-1 (2020)"@en ;
   rdfs:label "Manual" ;
   vs:term_status "stable" ;
+.
+loin:ModelCoordinateSystem
+  rdf:type owl:Class ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "has Reference Type"@en ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:decimal ;
+      owl:onProperty loin:horizontalScale ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:decimal ;
+      owl:onProperty loin:unitScale ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:decimal ;
+      owl:onProperty loin:xAxisAbscissa ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:decimal ;
+      owl:onProperty loin:xAxisOrdinate ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:horizontalScale ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:unitScale ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:xAxisAbscissa ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:xAxisOrdinate ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:boolean ;
+      owl:onProperty loin:isProjected ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:decimal ;
+      owl:onProperty loin:firstCoordinate ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:decimal ;
+      owl:onProperty loin:height ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:decimal ;
+      owl:onProperty loin:secondCoordinate ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
 .
 loin:Name
   rdf:type loin:IdentifierType ;
@@ -641,7 +818,7 @@ loin:Purpose
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:cardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onProperty loin:hasDescriptionInLanguage ;
+      owl:onProperty loin:descriptionInLanguage ;
     ] ;
 .
 loin:ReceivingActor
@@ -761,33 +938,15 @@ loin:Specification
   rdfs:subClassOf owl:Thing ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-      owl:onDataRange rdf:langString ;
-      owl:onProperty loin:hasDescriptionInLanguage ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
       owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onDataRange rdf:langString ;
-      owl:onProperty loin:hasDescriptionInLanguage ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onDataRange rdf:langString ;
-      owl:onProperty loin:hasNameInLanguage ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onDataRange <https://w3id.org/tempo#GUIDType> ;
-      owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
+      owl:onClass loin:GeoReferencing ;
+      owl:onProperty loin:hasGeoReferencing ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-      owl:onClass loin:Prerequisites ;
-      owl:onProperty loin:hasPrerequisites ;
+      owl:onClass loin:GeoReferencing ;
+      owl:onProperty loin:hasGeoReferencing ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
@@ -797,15 +956,21 @@ loin:Specification
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onDataRange rdf:langString ;
-      owl:onProperty loin:hasNameInLanguage ;
+      owl:onClass loin:Prerequisites ;
+      owl:onProperty loin:hasPrerequisites ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange rdf:langString ;
+      owl:onProperty loin:nameInLanguage ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
       owl:onDataRange <https://w3id.org/tempo#GUIDType> ;
       owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
 .
 loin:SpecificationInstance
@@ -876,6 +1041,25 @@ loin:constructive
   rdfs:label "constructive"@en ;
   vs:term_status "stable" ;
 .
+loin:coordinateReferenceSystem
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment """The type of coordinate reference system used in the project
+- NotRequired: When the location information is not known, the value ‘not required’ can be selected
+- ProjectedCRS: UTM, Gauss-Krueger, etc.
+- EngineeringCRS: local cartesian coordinate system
+- GeographicCRS: geographic CRS"""@en ;
+  rdfs:label "coordinate reference system"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequired"
+          "ProjectedCRS"
+          "EngineeringCRS"
+          "GeographicCRS"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
 loin:coordination
   rdf:type loin:Purpose ;
   rdfs:comment "coordination, an example of IDM purpose from BS EN 17412-1 (2020) - Annex B"@en ;
@@ -887,6 +1071,13 @@ loin:costEstimation
   rdfs:comment "Cost estimation, an example of IDM purpose from BS EN 17412-1 (2020) - Annex B"@en ;
   rdfs:label "Cost estimation"@en ;
   vs:term_status "stable" ;
+.
+loin:descriptionInLanguage
+  rdf:type owl:DatatypeProperty ;
+  rdfs:label "Description in Language"@en ;
+  rdfs:range rdf:langString ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  owl:equivalentProperty <https://w3id.org/isoprops#hasDescriptionInLanguage> ;
 .
 loin:detailed
   rdf:type loin:Detail ;
@@ -905,6 +1096,14 @@ loin:fireSmokeSimulation
   rdfs:comment "Fire and smoke simulation, an example of IDM purpose from BS EN 17412-1 (2020) - Annex B"@en ;
   rdfs:label "Fire and smoke simulation"@en ;
   vs:term_status "stable" ;
+.
+loin:firstCoordinate
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "The origin of the model coordinate system in the horizontal CRS e.g. Easting."@en ;
+  rdfs:domain loin:ModelCoordinateSystem ;
+  rdfs:label "first coordinate"@en ;
+  rdfs:range xsd:decimal ;
+  rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:hasAgent
   rdf:type owl:ObjectProperty ;
@@ -958,6 +1157,12 @@ loin:hasBreakdownStructureType
   rdfs:subPropertyOf owl:topObjectProperty ;
   vs:term_status "stable" ;
 .
+loin:hasCoordinateReferenceSystem
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "has coordinate reference system"@en ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
+.
 loin:hasDataTemplate
   rdf:type owl:ObjectProperty ;
   rdfs:domain loin:AlphanumericalInformation ;
@@ -966,12 +1171,11 @@ loin:hasDataTemplate
   rdfs:subPropertyOf loin:hasAlphanumericalInformation ;
   owl:inverseOf dt:isDataTemplateFor ;
 .
-loin:hasDescriptionInLanguage
-  rdf:type owl:DatatypeProperty ;
-  rdfs:label "Description in Language"@en ;
-  rdfs:range rdf:langString ;
-  rdfs:subPropertyOf owl:topDataProperty ;
-  owl:equivalentProperty <https://w3id.org/isoprops#hasDescriptionInLanguage> ;
+loin:hasDatum
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "has Datum"@en ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
 .
 loin:hasDetail
   rdf:type owl:DatatypeProperty ;
@@ -1033,6 +1237,12 @@ loin:hasDocumentation
   rdfs:range loin:Documentation ;
   rdfs:subPropertyOf loin:hasInformation ;
   vs:term_status "stable" ;
+.
+loin:hasGeoReferencing
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "TBD"@en ;
+  rdfs:label "has geo referencing"@en ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
 .
 loin:hasGeometricalInformation
   rdf:type owl:ObjectProperty ;
@@ -1132,12 +1342,13 @@ loin:hasLocation
   rdfs:subPropertyOf owl:topDataProperty ;
   vs:term_status "stable" ;
 .
-loin:hasNameInLanguage
-  rdf:type owl:DatatypeProperty ;
-  rdfs:label "Lageplan"@de ;
-  rdfs:label "Site plan"@en ;
-  rdfs:range rdf:langString ;
-  rdfs:subPropertyOf owl:topDataProperty ;
+loin:hasModelCoordinateSystem
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "TBD "@en ;
+  rdfs:domain loin:GeoReferencing ;
+  rdfs:label "has Model Coordinate System"@en ;
+  rdfs:range loin:ModelCoordinateSystem ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
 .
 loin:hasObjectType
   rdf:type owl:ObjectProperty ;
@@ -1263,6 +1474,14 @@ loin:hasSpecificationPerObjectType
   rdfs:subPropertyOf owl:topObjectProperty ;
   vs:term_status "stable" ;
 .
+loin:hasType
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "TBD "@en ;
+  rdfs:domain loin:Datum ;
+  rdfs:label "has type"@en ;
+  rdfs:range loin:DatumRegistryReference ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
+.
 loin:hasUnit
   rdf:type owl:ObjectProperty ;
   rdfs:domain loin:AlphanumericalInformation ;
@@ -1270,10 +1489,40 @@ loin:hasUnit
   rdfs:range <https://w3id.org/tempo#Unit> ;
   rdfs:subPropertyOf owl:topObjectProperty ;
 .
+loin:hasVerticalDatum
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "has vertical datum"@en ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
+.
+loin:height
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "The origin of the model coordinate system in the vertical CRS, e.g. height above mean sea level."@en ;
+  rdfs:domain loin:ModelCoordinateSystem ;
+  rdfs:label "height"@en ;
+  rdfs:range xsd:decimal ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
+loin:horizontalScale
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "HorizontalScale describes the scale factor between model and crs, is *not* the scale between the model and reality "@en ;
+  rdfs:domain loin:ModelCoordinateSystem ;
+  rdfs:label "horizontal scale"@en ;
+  rdfs:range xsd:decimal ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
 loin:informationDeliveryMilestone
   rdf:type owl:DatatypeProperty ;
   rdfs:label "Information delivery milestone"@en ;
   rdfs:range xsd:string ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
+loin:isProjected
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "IsProjected describes whether the model coordinate system is projected / mapped / distorted or not. While building CS are typically undistorted, infrastucture and city-level CS are typically distorted. If IsProjected is set to true, the model CS inherits the distortion from the coordinate reference system. "@en ;
+  rdfs:domain loin:ModelCoordinateSystem ;
+  rdfs:label "is projected"@en ;
+  rdfs:range xsd:boolean ;
   rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:isRelatedToLoinDocument
@@ -1284,6 +1533,13 @@ loin:isRelatedToLoinDocument
   rdfs:range loin:RequiredDocument ;
   rdfs:subPropertyOf owl:topObjectProperty ;
   vs:term_status "stable" ;
+.
+loin:nameInLanguage
+  rdf:type owl:DatatypeProperty ;
+  rdfs:label "Lageplan"@de ;
+  rdfs:label "Site plan"@en ;
+  rdfs:range rdf:langString ;
+  rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:one-dimensional
   rdf:type loin:Dimensionality ;
@@ -1338,6 +1594,14 @@ loin:requested
   rdfs:subPropertyOf owl:topDataProperty ;
   vs:term_status "stable" ;
 .
+loin:secondCoordinate
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "The origin of the model coordinate system in the horizontal CRS, e.g. Northing."@en ;
+  rdfs:domain loin:ModelCoordinateSystem ;
+  rdfs:label "second coordinate"@en ;
+  rdfs:range xsd:decimal ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
 loin:sendingActor
   rdf:type owl:DatatypeProperty ;
   rdfs:label "Sending actor"@en ;
@@ -1382,6 +1646,14 @@ loin:two-dimensional
   rdfs:label "two-dimensional"@en ;
   vs:term_status "stable" ;
 .
+loin:unitScale
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "scale of the model units to CRS units, e.g. feet (model) vs meters (crs) "@en ;
+  rdfs:domain loin:ModelCoordinateSystem ;
+  rdfs:label "unit scale"@en ;
+  rdfs:range xsd:decimal ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
 loin:value
   rdf:type owl:DatatypeProperty ;
   rdfs:comment "value for general definition"@en ;
@@ -1394,6 +1666,22 @@ loin:visualization
   rdfs:comment "Visualization, an example of IDM purpose from BS EN 17412-1 (2020) - Annex B"@en ;
   rdfs:label "Visualization" ;
   vs:term_status "stable" ;
+.
+loin:xAxisAbscissa
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "The rotation of the model coordinate system with respect to the CRS, relative to East coordinate axis, e.g. 1.0."@en ;
+  rdfs:domain loin:ModelCoordinateSystem ;
+  rdfs:label "x axis abscissa"@en ;
+  rdfs:range xsd:decimal ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
+loin:xAxisOrdinate
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "The rotation of the model coordinate system with respect to the CRS."@en ;
+  rdfs:domain loin:ModelCoordinateSystem ;
+  rdfs:label "x axis ordinate"@en ;
+  rdfs:range xsd:decimal ;
+  rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:zero-dimensional
   rdf:type loin:Dimensionality ;
@@ -1487,7 +1775,7 @@ ids4loin:DataDefinition
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:cardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onProperty loin:hasDescriptionInLanguage ;
+      owl:onProperty loin:descriptionInLanguage ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
