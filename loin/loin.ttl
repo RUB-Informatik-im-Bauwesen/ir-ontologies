@@ -93,6 +93,86 @@ loin:Actor
   rdfs:comment "Actor is a contextual aspect according to BS EN 17412-1 (2020)"@en ;
   rdfs:label "Actor" ;
   rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:affiliation ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:descriptionInLanguage ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:email ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:firstName ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:lastName ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:middleName ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange rdf:langString ;
+      owl:onProperty loin:role ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:affiliation ;
+      owl:someValuesFrom xsd:string ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:descriptionInLanguage ;
+      owl:someValuesFrom rdf:langString ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:email ;
+      owl:someValuesFrom [
+          rdf:type rdfs:Datatype ;
+          owl:onDatatype xsd:string ;
+          owl:withRestrictions (
+              [
+                xsd:pattern "[^@]+@[^.]+..+" ;
+              ]
+            ) ;
+        ] ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:firstName ;
+      owl:someValuesFrom xsd:string ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:lastName ;
+      owl:someValuesFrom xsd:string ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:middleName ;
+      owl:someValuesFrom xsd:string ;
+    ] ;
   vs:term_status "stable" ;
 .
 loin:AlphanumericalInformation
@@ -246,13 +326,15 @@ loin:Datum
   rdfs:subClassOf owl:Thing ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass loin:DatumRegistryReference ;
       owl:onProperty loin:hasType ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:string ;
       owl:onProperty loin:nameInLanguage ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
 .
 loin:DatumRegistryReference
@@ -262,12 +344,8 @@ loin:DatumRegistryReference
   rdfs:subClassOf owl:Thing ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:cardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onProperty loin:nameInLanguage ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass <https://w3id.org/tempo#ReferenceType> ;
       owl:onProperty <https://w3id.org/tempo#hasReferenceType> ;
     ] ;
   rdfs:subClassOf [
@@ -279,6 +357,17 @@ loin:DatumRegistryReference
       rdf:type owl:Restriction ;
       owl:minCardinality "0"^^xsd:nonNegativeInteger ;
       owl:onProperty <https://w3id.org/tempo#hasReferenceType> ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty loin:nameInLanguage ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:descriptionInLanguage ;
+      owl:someValuesFrom rdf:langString ;
     ] ;
 .
 loin:Detail
@@ -359,26 +448,14 @@ loin:Documentation
   rdfs:subClassOf loin:Information ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onDataRange <https://w3id.org/tempo#GUIDType> ;
-      owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
       owl:onClass loin:RequiredDocument ;
       owl:onProperty loin:hasDocument ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
       owl:onDataRange <https://w3id.org/tempo#GUIDType> ;
       owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:onDataRange xsd:boolean ;
-      owl:onProperty loin:requested ;
       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   vs:term_status "stable" ;
@@ -559,6 +636,53 @@ loin:InformationContent
   rdfs:subClassOf owl:Thing ;
   vs:term_status "stable" ;
 .
+loin:InformationDeliveryMilestone
+  rdf:type owl:Class ;
+  rdfs:comment "TBD"@en ;
+  rdfs:label "Information Delivery Milestone"@en ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:date ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:descriptionInLanguage ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasReferenceDocument ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:nameInLanguage ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:date ;
+      owl:someValuesFrom xsd:date ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:descriptionInLanguage ;
+      owl:someValuesFrom rdf:langString ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:hasReferenceDocument ;
+      owl:someValuesFrom <https://w3id.org/tempo#ReferenceType> ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:nameInLanguage ;
+      owl:someValuesFrom xsd:string ;
+    ] ;
+  vs:term_status "stable" ;
+.
 loin:Length
   rdf:type ids4loin:RestrictionType ;
   rdfs:comment "Length restriction specifies the exact number of characters allowed in a value. It is defined by complex restriction of IDS. In this ontology, it is defined as a restriction type, which specifies the restriction formulation."@en ;
@@ -572,7 +696,8 @@ loin:LevelOfInformationNeed
   rdfs:subClassOf owl:Thing ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass loin:Specification ;
       owl:onProperty loin:hasSpecification ;
     ] ;
 .
@@ -745,69 +870,46 @@ loin:Prerequisites
   rdfs:subClassOf owl:Thing ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
       owl:onDataRange xsd:string ;
       owl:onProperty loin:informationDeliveryMilestone ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onDataRange xsd:string ;
-      owl:onProperty loin:purpose ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
       owl:onDataRange xsd:string ;
       owl:onProperty loin:receivingActor ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
       owl:onDataRange xsd:string ;
       owl:onProperty loin:sendingActor ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onDataRange <https://w3id.org/tempo#GUIDType> ;
-      owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-      owl:onDataRange xsd:string ;
-      owl:onProperty loin:informationDeliveryMilestone ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-      owl:onDataRange xsd:string ;
+      owl:onDataRange loin:Purpose ;
       owl:onProperty loin:purpose ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-      owl:onDataRange xsd:string ;
-      owl:onProperty loin:receivingActor ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-      owl:onDataRange xsd:string ;
-      owl:onProperty loin:sendingActor ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
       owl:onDataRange <https://w3id.org/tempo#GUIDType> ;
       owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
 .
 loin:Provided_As_Information
   rdf:type loin:DocumentPurpose ;
   rdfs:comment "The document delivered by Inquirer as percondition or information"@en ;
   rdfs:label "The document provided as information"@en ;
+  vs:term_status "stable" ;
+.
+loin:ProvidingActor
+  rdf:type owl:Class ;
+  rdfs:comment "Sending actor is a party for information delivery according to ISO 19650-1 (2018)"@en ;
+  rdfs:label "Providing actor"@en ;
+  rdfs:subClassOf loin:Actor ;
   vs:term_status "stable" ;
 .
 loin:Purpose
@@ -817,8 +919,70 @@ loin:Purpose
   rdfs:subClassOf owl:Thing ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:definitionInLanguage ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
       owl:onProperty loin:descriptionInLanguage ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasDictionary ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasReferenceDocument ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:language ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:region ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange rdf:langString ;
+      owl:onProperty loin:nameInLanguage ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:definitionInLanguage ;
+      owl:someValuesFrom rdf:langString ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:descriptionInLanguage ;
+      owl:someValuesFrom rdf:langString ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:hasDictionary ;
+      owl:someValuesFrom <https://w3id.org/tempo#ReferenceType> ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:hasReferenceDocument ;
+      owl:someValuesFrom <https://w3id.org/tempo#ReferenceDocument> ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onProperty loin:region ;
+      owl:someValuesFrom xsd:string ;
     ] ;
 .
 loin:ReceivingActor
@@ -907,13 +1071,6 @@ loin:Semantic
   rdfs:label "Semantic structure"@en ;
   vs:term_status "stable" ;
 .
-loin:SendingActor
-  rdf:type owl:Class ;
-  rdfs:comment "Sending actor is a party for information delivery according to ISO 19650-1 (2018)"@en ;
-  rdfs:label "Sending actor"@en ;
-  rdfs:subClassOf loin:Actor ;
-  vs:term_status "stable" ;
-.
 loin:Signed_Document
   rdf:type loin:DocumentContent ;
   rdfs:comment "Documents such as test certificates, insurance policies, delivery notes according to notes of BS EN 17412-1 (2020)"@en ;
@@ -934,7 +1091,7 @@ loin:Spatial
 .
 loin:Specification
   rdf:type owl:Class ;
-  rdfs:label "has Reference Type"@en ;
+  rdfs:label "Specification"@en ;
   rdfs:subClassOf owl:Thing ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
@@ -1026,6 +1183,14 @@ loin:absolute
   rdfs:label "Absolute location"@en ;
   vs:term_status "stable" ;
 .
+loin:affiliation
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "Affiliation"@en ;
+  rdfs:label "Zugehörigkeit"@de ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
 loin:belongsToInformationContent
   rdf:type owl:ObjectProperty ;
   rdfs:comment "Specification of document, that relates with a respective person"@en ;
@@ -1048,6 +1213,7 @@ loin:coordinateReferenceSystem
 - ProjectedCRS: UTM, Gauss-Krueger, etc.
 - EngineeringCRS: local cartesian coordinate system
 - GeographicCRS: geographic CRS"""@en ;
+  rdfs:domain loin:CoordinateReferenceSystem ;
   rdfs:label "coordinate reference system"@en ;
   rdfs:range [
       rdf:type rdfs:Datatype ;
@@ -1072,6 +1238,24 @@ loin:costEstimation
   rdfs:label "Cost estimation"@en ;
   vs:term_status "stable" ;
 .
+loin:date
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "Date "@en ;
+  rdfs:label "Datum "@de ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
+loin:definitionInLanguage
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "Example of the concept type in a specified language"@en ;
+  rdfs:domain <https://w3id.org/tempo#ConceptType> ;
+  rdfs:label "Definition in language"@en ;
+  rdfs:range rdf:langString ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  owl:equivalentProperty <https://w3id.org/isoprops#definitionInLanguage> ;
+  owl:equivalentProperty <https://w3id.org/tempo#definitionInLanguage> ;
+.
 loin:descriptionInLanguage
   rdf:type owl:DatatypeProperty ;
   rdfs:label "Description in Language"@en ;
@@ -1084,6 +1268,22 @@ loin:detailed
   rdfs:comment "Detail, an example of detail aspect according to notes of geometrical information specification for information need in BS EN 17412-1 (2020)"@en ;
   rdfs:label "detailed"@en ;
   vs:term_status "stable" ;
+.
+loin:email
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD+"@en ;
+  rdfs:domain loin:Actor ;
+  rdfs:label "E-Mail"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:onDatatype xsd:string ;
+      owl:withRestrictions (
+          [
+            xsd:pattern "[^@]+@[^.]+..+" ;
+          ]
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:explicit
   rdf:type loin:ParametricBehaviour ;
@@ -1103,6 +1303,14 @@ loin:firstCoordinate
   rdfs:domain loin:ModelCoordinateSystem ;
   rdfs:label "first coordinate"@en ;
   rdfs:range xsd:decimal ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
+loin:firstName
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "First name"@en ;
+  rdfs:label "Vorname"@de ;
   rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:hasAgent
@@ -1174,7 +1382,9 @@ loin:hasDataTemplate
 loin:hasDatum
   rdf:type owl:ObjectProperty ;
   rdfs:comment "TBD "@en ;
+  rdfs:domain loin:CoordinateReferenceSystem ;
   rdfs:label "has Datum"@en ;
+  rdfs:range loin:Datum ;
   rdfs:subPropertyOf owl:topObjectProperty ;
 .
 loin:hasDetail
@@ -1194,6 +1404,13 @@ loin:hasDetail
     ] ;
   rdfs:subPropertyOf owl:topDataProperty ;
   vs:term_status "stable" ;
+.
+loin:hasDictionary
+  rdf:type owl:ObjectProperty ;
+  rdfs:domain <https://w3id.org/tempo#ConceptType> ;
+  rdfs:label "has dictionary"@en-GB ;
+  rdfs:range <https://w3id.org/tempo#ReferenceType> ;
+  rdfs:subPropertyOf loin:hasReferenceType ;
 .
 loin:hasDimensionality
   rdf:type owl:DatatypeProperty ;
@@ -1439,6 +1656,12 @@ loin:hasReferenceSource
   rdfs:range owl:Thing ;
   rdfs:subPropertyOf owl:topObjectProperty ;
 .
+loin:hasReferenceType
+  rdf:type owl:ObjectProperty ;
+  rdfs:label "has Reference Type"@en ;
+  rdfs:range <https://w3id.org/tempo#ReferenceType> ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
+.
 loin:hasRequirementType
   rdf:type owl:ObjectProperty ;
   rdfs:comment "relates the requirement type with the defined requirements in IDS data definition"@en ;
@@ -1453,7 +1676,7 @@ loin:hasSendingActor
   rdfs:comment "The object property relates the  with the sending actor  according to ISO 7817"@en ;
   rdfs:domain loin:Prerequisites ;
   rdfs:label "has Sending Actor"@en ;
-  rdfs:range loin:SendingActor ;
+  rdfs:range loin:ProvidingActor ;
   rdfs:subPropertyOf owl:topObjectProperty ;
   vs:term_status "stable" ;
 .
@@ -1492,7 +1715,9 @@ loin:hasUnit
 loin:hasVerticalDatum
   rdf:type owl:ObjectProperty ;
   rdfs:comment "TBD "@en ;
+  rdfs:domain loin:CoordinateReferenceSystem ;
   rdfs:label "has vertical datum"@en ;
+  rdfs:range loin:Datum ;
   rdfs:subPropertyOf owl:topObjectProperty ;
 .
 loin:height
@@ -1533,6 +1758,34 @@ loin:isRelatedToLoinDocument
   rdfs:range loin:RequiredDocument ;
   rdfs:subPropertyOf owl:topObjectProperty ;
   vs:term_status "stable" ;
+.
+loin:language
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD"@de ;
+  rdfs:comment "TBD"@en ;
+  rdfs:domain loin:Purpose ;
+  rdfs:label "Language"@en ;
+  rdfs:label "Sprache"@de ;
+  rdfs:range xsd:language ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  owl:equivalentProperty <https://w3id.org/isoprops#creatorsLanguage> ;
+  owl:equivalentProperty <https://w3id.org/tempo#languageOfCreator> ;
+.
+loin:lastName
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "Last name"@en ;
+  rdfs:label "Nachname"@de ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
+loin:middleName
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "Middle name"@en ;
+  rdfs:label "Zweiter Vorname"@de ;
+  rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:nameInLanguage
   rdf:type owl:DatatypeProperty ;
@@ -1577,6 +1830,16 @@ loin:receivingActor
   rdfs:range xsd:string ;
   rdfs:subPropertyOf owl:topDataProperty ;
 .
+loin:region
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD"@de ;
+  rdfs:comment "TBD"@en ;
+  rdfs:domain loin:Purpose ;
+  rdfs:label "Region"@de ;
+  rdfs:label "Region"@en ;
+  rdfs:range xsd:string ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
 loin:relative
   rdf:type loin:Location ;
   rdfs:comment "Relative, an example of location according to notes of geometrical information specification for information need in BS EN 17412-1 (2020)"@en ;
@@ -1593,6 +1856,15 @@ loin:requested
   rdfs:range xsd:boolean ;
   rdfs:subPropertyOf owl:topDataProperty ;
   vs:term_status "stable" ;
+.
+loin:role
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "Role"@en ;
+  rdfs:label "Rolle"@de ;
+  rdfs:range rdf:langString ;
+  rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:secondCoordinate
   rdf:type owl:DatatypeProperty ;
