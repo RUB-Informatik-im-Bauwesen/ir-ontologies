@@ -234,13 +234,15 @@ loin:Appearance
       owl:onDataRange [
           rdf:type rdfs:Datatype ;
           owl:oneOf (
-              "NoColor"
-              "SingleColor"
-              "MaterialColor"
-              "Textures"
+              "NotRequired"
+              "NoAppearanceInformation"
+              "SymbolicByMapping"
+              "SingularMaterial,MultipleMaterials"
+              "ConceptualAppearance"
+              "#RealisticAppearance"
             ) ;
         ] ;
-      owl:onProperty loin:hasAppearance ;
+      owl:onProperty loin:appearance ;
       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   vs:term_status "stable" ;
@@ -377,18 +379,51 @@ loin:Detail
   rdfs:subClassOf loin:GeometrySpecification ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
+      owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasDictionary ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
       owl:onDataRange [
           rdf:type rdfs:Datatype ;
           owl:oneOf (
-              "L1"
-              "L2"
-              "L3"
-              "L4"
-              "L5"
+              "NotRequired"
+              "SingleBoundingPrimitive"
+              "OuterShellAsSingularShape"
+              "OuterShellAsSeparateShapes"
             ) ;
         ] ;
-      owl:onProperty loin:hasDetail ;
-      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:shapeRepresentation ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange [
+          rdf:type rdfs:Datatype ;
+          owl:oneOf (
+              "NotRequired"
+              "SingleObjectSingularShape"
+              "SingleObjectMultipleShapes"
+              "MultipleObjects"
+            ) ;
+        ] ;
+      owl:onProperty loin:shapeAssembly ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasDictionary ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:shapeAssembly ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:shapeRepresentation ;
     ] ;
   vs:term_status "stable" ;
 .
@@ -402,13 +437,14 @@ loin:Dimensionality
       owl:onDataRange [
           rdf:type rdfs:Datatype ;
           owl:oneOf (
-              "D0"
-              "D1"
-              "D2"
-              "D3"
+              "NotRequired"
+              "0D"
+              "1D"
+              "2D"
+              "3D"
             ) ;
         ] ;
-      owl:onProperty loin:hasDimensionality ;
+      owl:onProperty loin:dimensionality ;
       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   vs:term_status "stable" ;
@@ -841,12 +877,11 @@ loin:ParametricBehaviour
       owl:onDataRange [
           rdf:type rdfs:Datatype ;
           owl:oneOf (
-              "ExplicitGeometry"
-              "ConstructiveGeometry"
-              "ParametricGeometry"
+              "NotRequested"
+              "Requested"
             ) ;
         ] ;
-      owl:onProperty loin:hasParametricBehaviour ;
+      owl:onProperty loin:parametricBehaviour ;
       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   vs:term_status "stable" ;
@@ -1071,6 +1106,119 @@ loin:Semantic
   rdfs:label "Semantic structure"@en ;
   vs:term_status "stable" ;
 .
+loin:ShapeInfluence
+  rdf:type owl:Class ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "Shape Influence"@de ;
+  rdfs:label "Shape Influence"@en ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasThresholdDimension ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange [
+          rdf:type rdfs:Datatype ;
+          owl:oneOf (
+              "NotRequired"
+              "NoConnections"
+              "ConnectionsAsPartOfShape"
+              "SeparateShapes"
+            ) ;
+        ] ;
+      owl:onProperty loin:connections ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange [
+          rdf:type rdfs:Datatype ;
+          owl:oneOf (
+              "NotRequired"
+              "NoFeatures"
+              "FeaturesAsPartOfShape"
+              "SeparateShapes"
+            ) ;
+        ] ;
+      owl:onProperty loin:features ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange [
+          rdf:type rdfs:Datatype ;
+          owl:oneOf (
+              "NotRequired"
+              "NoInsideGeometry"
+              "InsideGeometryAsPartOfShape"
+              "SeparateShapes"
+            ) ;
+        ] ;
+      owl:onProperty loin:insideGeometry ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange [
+          rdf:type rdfs:Datatype ;
+          owl:oneOf (
+              "NotRequired"
+              "NoOpenings"
+              "OpeningsAsPartOfShape"
+              "SeparateShapes"
+            ) ;
+        ] ;
+      owl:onProperty loin:openings ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange [
+          rdf:type rdfs:Datatype ;
+          owl:oneOf (
+              "NotRequired"
+              "NoZones"
+              "ZonesAsPartOfShape"
+              "SeparateShapes"
+            ) ;
+        ] ;
+      owl:onProperty loin:operatingAndClearanceZones ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:connections ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:features ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasThresholdDimension ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:insideGeometry ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:openings ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:operatingAndClearanceZones ;
+    ] ;
+.
 loin:Signed_Document
   rdf:type loin:DocumentContent ;
   rdfs:comment "Documents such as test certificates, insurance policies, delivery notes according to notes of BS EN 17412-1 (2020)"@en ;
@@ -1165,6 +1313,31 @@ loin:SpecificationPerObjectType
     ] ;
   vs:term_status "stable" ;
 .
+loin:ThresholdDimension
+  rdf:type owl:Class ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "Threshold Dimension"@de ;
+  rdfs:label "Threshold Dimension"@en ;
+  rdfs:subClassOf owl:Thing ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:definitionInLanguage ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onClass <https://w3id.org/tempo#Unit> ;
+      owl:onProperty loin:hasUnit ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:onDataRange xsd:double ;
+      owl:onProperty loin:threshold ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    ] ;
+.
 loin:TypeName
   rdf:type loin:IdentifierType ;
   rdfs:comment "Type name, an identifier type in a breakdown structure according to notes of BS EN 17412-1 (2020)"@en ;
@@ -1191,6 +1364,24 @@ loin:affiliation
   rdfs:label "Zugehörigkeit"@de ;
   rdfs:subPropertyOf owl:topDataProperty ;
 .
+loin:appearance
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:Appearance ;
+  rdfs:label "Aappearance"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequired"
+          "NoAppearanceInformation"
+          "SymbolicByMapping"
+          "SingularMaterial,MultipleMaterials"
+          "ConceptualAppearance"
+          "#RealisticAppearance"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  vs:term_status "stable" ;
+.
 loin:belongsToInformationContent
   rdf:type owl:ObjectProperty ;
   rdfs:comment "Specification of document, that relates with a respective person"@en ;
@@ -1198,6 +1389,22 @@ loin:belongsToInformationContent
   rdfs:label "belongs to information content"@en ;
   rdfs:range loin:InformationContent ;
   rdfs:subPropertyOf owl:topObjectProperty ;
+  vs:term_status "stable" ;
+.
+loin:connections
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:ShapeInfluence ;
+  rdfs:label "connections"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequired"
+          "NoConnections"
+          "ConnectionsAsPartOfShape"
+          "SeparateShapes"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
   vs:term_status "stable" ;
 .
 loin:constructive
@@ -1269,6 +1476,23 @@ loin:detailed
   rdfs:label "detailed"@en ;
   vs:term_status "stable" ;
 .
+loin:dimensionality
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:Dimensionality ;
+  rdfs:label "Dimensionality"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequired"
+          "0D"
+          "1D"
+          "2D"
+          "3D"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  vs:term_status "stable" ;
+.
 loin:email
   rdf:type owl:DatatypeProperty ;
   rdfs:comment "TBD+"@en ;
@@ -1289,6 +1513,22 @@ loin:explicit
   rdf:type loin:ParametricBehaviour ;
   rdfs:comment "Explicit, an example of parametric behaviour according to notes of geometrical information specification for information need in BS EN 17412-1 (2020)"@en ;
   rdfs:label "explicit"@en ;
+  vs:term_status "stable" ;
+.
+loin:features
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:ShapeInfluence ;
+  rdfs:label "features"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequired"
+          "NoFeatures"
+          "FeaturesAsPartOfShape"
+          "SeparateShapes"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
   vs:term_status "stable" ;
 .
 loin:fireSmokeSimulation
@@ -1328,23 +1568,6 @@ loin:hasAlphanumericalInformation
   rdfs:label "has alphanumerical information"@en ;
   rdfs:range loin:AlphanumericalInformation ;
   rdfs:subPropertyOf loin:hasInformation ;
-  vs:term_status "stable" ;
-.
-loin:hasAppearance
-  rdf:type owl:DatatypeProperty ;
-  rdfs:domain loin:Appearance ;
-  rdfs:label "has appearance"@en ;
-  rdfs:range [
-      rdf:type rdfs:Datatype ;
-      owl:oneOf (
-          "NotRequested"
-          "NoColor"
-          "SingleColor"
-          "MaterialColor"
-          "Textures"
-        ) ;
-    ] ;
-  rdfs:subPropertyOf owl:topDataProperty ;
   vs:term_status "stable" ;
 .
 loin:hasBreakdownStructure
@@ -1387,46 +1610,12 @@ loin:hasDatum
   rdfs:range loin:Datum ;
   rdfs:subPropertyOf owl:topObjectProperty ;
 .
-loin:hasDetail
-  rdf:type owl:DatatypeProperty ;
-  rdfs:domain loin:Detail ;
-  rdfs:label "has detail"@en ;
-  rdfs:range [
-      rdf:type rdfs:Datatype ;
-      owl:oneOf (
-          "NotRequested"
-          "L1"
-          "L2"
-          "L3"
-          "L4"
-          "L5"
-        ) ;
-    ] ;
-  rdfs:subPropertyOf owl:topDataProperty ;
-  vs:term_status "stable" ;
-.
 loin:hasDictionary
   rdf:type owl:ObjectProperty ;
   rdfs:domain <https://w3id.org/tempo#ConceptType> ;
   rdfs:label "has dictionary"@en-GB ;
   rdfs:range <https://w3id.org/tempo#ReferenceType> ;
   rdfs:subPropertyOf loin:hasReferenceType ;
-.
-loin:hasDimensionality
-  rdf:type owl:DatatypeProperty ;
-  rdfs:domain loin:Dimensionality ;
-  rdfs:label "has detail"@en ;
-  rdfs:range [
-      rdf:type rdfs:Datatype ;
-      owl:oneOf (
-          "D0"
-          "D1"
-          "D2"
-          "D3"
-        ) ;
-    ] ;
-  rdfs:subPropertyOf owl:topDataProperty ;
-  vs:term_status "stable" ;
 .
 loin:hasDocument
   rdf:type owl:ObjectProperty ;
@@ -1575,22 +1764,6 @@ loin:hasObjectType
   rdfs:range <https://w3id.org/tempo#ObjectType> ;
   rdfs:subPropertyOf owl:topObjectProperty ;
 .
-loin:hasParametricBehaviour
-  rdf:type owl:DatatypeProperty ;
-  rdfs:domain loin:ParametricBehaviour ;
-  rdfs:label "has parametric behaviour"@en ;
-  rdfs:range [
-      rdf:type rdfs:Datatype ;
-      owl:oneOf (
-          "NotRequested"
-          "ExplicitGeometry"
-          "ConstructiveGeometry"
-          "ParametricGeometry"
-        ) ;
-    ] ;
-  rdfs:subPropertyOf owl:topDataProperty ;
-  vs:term_status "stable" ;
-.
 loin:hasPrerequisites
   rdf:type owl:ObjectProperty ;
   rdfs:comment "The object property relates the specification with the prerequisites"@en ;
@@ -1680,6 +1853,14 @@ loin:hasSendingActor
   rdfs:subPropertyOf owl:topObjectProperty ;
   vs:term_status "stable" ;
 .
+loin:hasShapeInfluence
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "has Shape Influence"@de ;
+  rdfs:comment "has Shape Influence"@en ;
+  rdfs:label "Date "@en ;
+  rdfs:label "Datum "@de ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
+.
 loin:hasSpecification
   rdf:type owl:ObjectProperty ;
   rdfs:comment "The object property relates the LOIN with the specification according to ISO 7817"@en ;
@@ -1696,6 +1877,14 @@ loin:hasSpecificationPerObjectType
   rdfs:range loin:SpecificationPerObjectType ;
   rdfs:subPropertyOf owl:topObjectProperty ;
   vs:term_status "stable" ;
+.
+loin:hasThresholdDimension
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "has Threshold Dimension"@de ;
+  rdfs:label "has Threshold Dimension"@en ;
+  rdfs:subPropertyOf owl:topObjectProperty ;
 .
 loin:hasType
   rdf:type owl:ObjectProperty ;
@@ -1741,6 +1930,22 @@ loin:informationDeliveryMilestone
   rdfs:label "Information delivery milestone"@en ;
   rdfs:range xsd:string ;
   rdfs:subPropertyOf owl:topDataProperty ;
+.
+loin:insideGeometry
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:ShapeInfluence ;
+  rdfs:label "inside geometry"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequired"
+          "NoInsideGeometry"
+          "InsideGeometryAsPartOfShape"
+          "SeparateShapes"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  vs:term_status "stable" ;
 .
 loin:isProjected
   rdf:type owl:DatatypeProperty ;
@@ -1800,10 +2005,56 @@ loin:one-dimensional
   rdfs:label "one-dimensional"@en ;
   vs:term_status "stable" ;
 .
+loin:openings
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:ShapeInfluence ;
+  rdfs:label "openings"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequired"
+          "NoOpenings"
+          "OpeningsAsPartOfShape"
+          "SeparateShapes"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  vs:term_status "stable" ;
+.
+loin:operatingAndClearanceZones
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:ShapeInfluence ;
+  rdfs:label "operatingAndClearanceZones"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequired"
+          "NoZones"
+          "ZonesAsPartOfShape"
+          "SeparateShapes"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  vs:term_status "stable" ;
+.
 loin:parametric
   rdf:type loin:ParametricBehaviour ;
   rdfs:comment "Parametric, an example of parametric behaviour according to notes of geometrical information specification for information need in BS EN 17412-1 (2020)"@en ;
   rdfs:label "parametric"@en ;
+  vs:term_status "stable" ;
+.
+loin:parametricBehaviour
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:ParametricBehaviour ;
+  rdfs:label "parametric behaviour"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequested"
+          "Requested"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
   vs:term_status "stable" ;
 .
 loin:purpose
@@ -1880,6 +2131,38 @@ loin:sendingActor
   rdfs:range xsd:string ;
   rdfs:subPropertyOf owl:topDataProperty ;
 .
+loin:shapeAssembly
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:Detail ;
+  rdfs:label "Shype Assembly"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequired"
+          "SingleObjectSingularShape"
+          "SingleObjectMultipleShapes"
+          "MultipleObjects"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  vs:term_status "stable" ;
+.
+loin:shapeRepresentation
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:Detail ;
+  rdfs:label "shape representation"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotRequired"
+          "SingleBoundingPrimitive"
+          "OuterShellAsSingularShape"
+          "OuterShellAsSeparateShapes"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+  vs:term_status "stable" ;
+.
 loin:simplified
   rdf:type loin:Detail ;
   rdfs:comment "simplified, an example of detail according to notes of geometrical information specification for information need in BS EN 17412-1 (2020)"@en ;
@@ -1911,6 +2194,16 @@ loin:three-dimensional
   rdfs:comment "Three-dimensional, an example of dimensionality from a geometrical information specification for information need according to BS EN 17412-1 (2020)"@en ;
   rdfs:label "three-dimensional"@en ;
   vs:term_status "stable" ;
+.
+loin:threshold
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:domain loin:ThresholdDimension ;
+  rdfs:label "Date "@en ;
+  rdfs:label "Datum "@de ;
+  rdfs:range xsd:double ;
+  rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:two-dimensional
   rdf:type loin:Dimensionality ;
