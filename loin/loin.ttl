@@ -379,7 +379,14 @@ loin:Detail
   rdfs:subClassOf loin:GeometrySpecification ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass loin:ShapeInfluence ;
+      owl:onProperty loin:hasShapeInfluence ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass <https://w3id.org/tempo#ReferenceType> ;
       owl:onProperty loin:hasDictionary ;
     ] ;
   rdfs:subClassOf [
@@ -418,6 +425,11 @@ loin:Detail
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasShapeInfluence ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
       owl:onProperty loin:shapeAssembly ;
     ] ;
   rdfs:subClassOf [
@@ -449,32 +461,34 @@ loin:Dimensionality
     ] ;
   vs:term_status "stable" ;
 .
-loin:DocumentContent
+loin:DocumentFormat
   rdf:type owl:Class ;
-  rdfs:comment "Document specification for content for information need according to ISO 7817-3"@en ;
-  rdfs:label "Document content"@en ;
-  rdfs:subClassOf loin:DocumentSpecification ;
-  vs:term_status "stable" ;
-.
-loin:DocumentPurpose
-  rdf:type owl:Class ;
-  rdfs:comment "Document purpose is a extension according to ISO 7817-3. It specifies the use of document"@en ;
-  rdfs:label "Document purpose"@en ;
-  rdfs:subClassOf loin:DocumentSpecification ;
-  vs:term_status "stable" ;
-.
-loin:DocumentSpecification
-  rdf:type owl:Class ;
-  rdfs:comment "Additional specification of document for information need according to ISO 7817-3"@en ;
-  rdfs:label "Document specification"@en ;
+  rdfs:comment "DocumentFormat"@en ;
+  rdfs:label "Document Format"@en ;
   rdfs:subClassOf owl:Thing ;
-  vs:term_status "stable" ;
-.
-loin:DocumentType
-  rdf:type owl:Class ;
-  rdfs:comment "Specifies the file typ of the required document"@en ;
-  rdfs:label "Document type"@en ;
-  rdfs:subClassOf loin:DocumentSpecification ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass loin:DocumentFormat ;
+      owl:onProperty loin:hasFormatSpecification ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasFormatSpecification ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange rdf:langString ;
+      owl:onProperty loin:formatVersion ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange rdf:langString ;
+      owl:onProperty loin:nameInLanguage ;
+    ] ;
   vs:term_status "stable" ;
 .
 loin:Documentation
@@ -551,14 +565,20 @@ loin:GeometricalInformation
   rdfs:subClassOf loin:Information ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:cardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onProperty loin:requested ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:boolean ;
+      owl:onProperty loin:placeholder ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
       owl:onDataRange <https://w3id.org/tempo#GUIDType> ;
       owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:placeholder ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
@@ -598,18 +618,6 @@ loin:GeometrySpecification
   rdfs:comment "Additional specification of geometrical information for information need according to BS EN 17412-1 (2020)"@en ;
   rdfs:label "Geometrical information specification"@en ;
   rdfs:subClassOf owl:Thing ;
-  vs:term_status "stable" ;
-.
-loin:Handdrawn_Sketches
-  rdf:type loin:DocumentContent ;
-  rdfs:comment "Documents such as such as initial sketches, site plans according to notes of BS EN 17412-1 (2020)"@en ;
-  rdfs:label "Handdrawn sketches"@en ;
-  vs:term_status "stable" ;
-.
-loin:Hard_Copy
-  rdf:type loin:DocumentContent ;
-  rdfs:comment "Documents of geometrical information or alphanumerical information can also be considered as documents according to notes of BS EN 17412-1 (2020)."@en ;
-  rdfs:label "Hand copy"@en ;
   vs:term_status "stable" ;
 .
 loin:Identification
@@ -744,22 +752,29 @@ loin:Location
   rdfs:subClassOf loin:GeometrySpecification ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty loin:referenceObject ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty loin:referenceObject ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
       owl:onDataRange [
           rdf:type rdfs:Datatype ;
           owl:oneOf (
+              "NotDefined"
               "Absolute"
               "Relative"
             ) ;
         ] ;
-      owl:onProperty loin:hasLocation ;
+      owl:onProperty loin:relativeOrAbsolute ;
       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
-  vs:term_status "stable" ;
-.
-loin:Manual
-  rdf:type loin:DocumentContent ;
-  rdfs:comment "Documents such as maintenance and user manuals according to notes of BS EN 17412-1 (2020)"@en ;
-  rdfs:label "Manual" ;
   vs:term_status "stable" ;
 .
 loin:ModelCoordinateSystem
@@ -892,12 +907,6 @@ loin:Pattern
   rdfs:label "Pattern restriction"@en ;
   vs:term_status "stable" ;
 .
-loin:Photograph
-  rdf:type loin:DocumentContent ;
-  rdfs:comment "Documents such as records of work done, records of existing conditions according to notes of BS EN 17412-1 (2020)"@en ;
-  rdfs:label "Photograph" ;
-  vs:term_status "stable" ;
-.
 loin:Prerequisites
   rdf:type owl:Class ;
   rdfs:comment "Prerequisites is a term for specifying the prerequisites of a corresponding specification according to ISO 7817-3"@en ;
@@ -933,12 +942,6 @@ loin:Prerequisites
       owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
-.
-loin:Provided_As_Information
-  rdf:type loin:DocumentPurpose ;
-  rdfs:comment "The document delivered by Inquirer as percondition or information"@en ;
-  rdfs:label "The document provided as information"@en ;
-  vs:term_status "stable" ;
 .
 loin:ProvidingActor
   rdf:type owl:Class ;
@@ -1033,12 +1036,6 @@ loin:ReferenceOfStructure
   rdfs:label "Reference of an item in a breakdown structure"@en ;
   vs:term_status "stable" ;
 .
-loin:Report
-  rdf:type loin:DocumentContent ;
-  rdfs:comment "Documents such as geotechnical reports, reports of existing building conditions, soil surveys, pre calculations according to notes of BS EN 17412-1 (2020)"@en ;
-  rdfs:label "Report" ;
-  vs:term_status "stable" ;
-.
 loin:RequiredDocument
   rdf:type owl:Class ;
   rdfs:comment "Document is a term for specifying the documentation of information need according to ISO 7817-3"@en ;
@@ -1062,8 +1059,52 @@ loin:RequiredDocument
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass <https://w3id.org/tempo#ReferenceType> ;
+      owl:onProperty loin:hasReferenceType ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty loin:content ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty loin:form ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onDataRange xsd:string ;
+      owl:onProperty loin:type ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
       owl:onDataRange <https://w3id.org/tempo#GUIDType> ;
       owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:content ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:form ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:hasReferenceType ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
+      owl:onProperty loin:type ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
@@ -1073,31 +1114,21 @@ loin:RequiredDocument
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:onProperty loin:hasDocumentSpecification ;
-      owl:someValuesFrom loin:DocumentContent ;
+      owl:onClass loin:DocumentFormat ;
+      owl:onProperty loin:hasDocumentFormat ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:onProperty loin:hasDocumentSpecification ;
-      owl:someValuesFrom loin:DocumentPurpose ;
+      owl:onDataRange rdf:langString ;
+      owl:onProperty loin:nameInLanguage ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:onProperty loin:hasDocumentSpecification ;
-      owl:someValuesFrom loin:DocumentType ;
+      owl:onProperty loin:descriptionInLanguage ;
+      owl:someValuesFrom rdf:langString ;
     ] ;
-  vs:term_status "stable" ;
-.
-loin:Required_For_Approval
-  rdf:type loin:DocumentPurpose ;
-  rdfs:comment "The document required by deliverer is for getting approval"@en ;
-  rdfs:label "document required for approval"@en ;
-  vs:term_status "stable" ;
-.
-loin:Required_with_Supplement
-  rdf:type loin:DocumentPurpose ;
-  rdfs:comment "The document required by deliverer with supplement of information"@en ;
-  rdfs:label "document required with supplement"@en ;
   vs:term_status "stable" ;
 .
 loin:Semantic
@@ -1115,7 +1146,8 @@ loin:ShapeInfluence
   rdfs:subClassOf owl:Thing ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
-      owl:maxCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass loin:ThresholdDimension ;
       owl:onProperty loin:hasThresholdDimension ;
     ] ;
   rdfs:subClassOf [
@@ -1219,12 +1251,6 @@ loin:ShapeInfluence
       owl:onProperty loin:operatingAndClearanceZones ;
     ] ;
 .
-loin:Signed_Document
-  rdf:type loin:DocumentContent ;
-  rdfs:comment "Documents such as test certificates, insurance policies, delivery notes according to notes of BS EN 17412-1 (2020)"@en ;
-  rdfs:label "Signed document"@en ;
-  vs:term_status "stable" ;
-.
 loin:SimpleValue
   rdf:type ids4loin:RestrictionType ;
   rdfs:comment "Simple value restriction specifies the exact allowed value. In this ontology, it is defined as a restriction type, which specifies the restriction formulation."@en ;
@@ -1277,12 +1303,6 @@ loin:Specification
       owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
     ] ;
-.
-loin:SpecificationInstance
-  rdf:type loin:DocumentContent ;
-  rdfs:comment "Documents such as technical specifications according to notes according to notes of BS EN 17412-1 (2020)"@en ;
-  rdfs:label "Specification"@en ;
-  vs:term_status "stable" ;
 .
 loin:SpecificationPerObjectType
   rdf:type owl:Class ;
@@ -1342,12 +1362,6 @@ loin:TypeName
   rdf:type loin:IdentifierType ;
   rdfs:comment "Type name, an identifier type in a breakdown structure according to notes of BS EN 17412-1 (2020)"@en ;
   rdfs:label "Type name of an item in a breakdown structure"@en ;
-  vs:term_status "stable" ;
-.
-loin:Used_As_Template
-  rdf:type loin:DocumentPurpose ;
-  rdfs:comment "The document required by deliverer should be used as template"@en ;
-  rdfs:label "The document as template"@en ;
   vs:term_status "stable" ;
 .
 loin:absolute
@@ -1412,6 +1426,14 @@ loin:constructive
   rdfs:comment "An example of parametric behaviour according to notes of geometrical information specification for information need in BS EN 17412-1 (2020)"@en ;
   rdfs:label "constructive"@en ;
   vs:term_status "stable" ;
+.
+loin:content
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "content"@de ;
+  rdfs:label "content"@en ;
+  rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:coordinateReferenceSystem
   rdf:type owl:DatatypeProperty ;
@@ -1553,6 +1575,24 @@ loin:firstName
   rdfs:label "Vorname"@de ;
   rdfs:subPropertyOf owl:topDataProperty ;
 .
+loin:form
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "form"@de ;
+  rdfs:comment "form"@en ;
+  rdfs:label "form"@de ;
+  rdfs:label "form"@en ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
+loin:formatVersion
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:domain loin:DocumentFormat ;
+  rdfs:label "Format Version "@de ;
+  rdfs:label "Format Version"@en ;
+  rdfs:range rdf:langString ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
 loin:hasAgent
   rdf:type owl:ObjectProperty ;
   rdfs:comment "Information of the information delivery actor defined by foaf ontology mit class foaf:Agent"@en ;
@@ -1626,14 +1666,13 @@ loin:hasDocument
   rdfs:subPropertyOf owl:topObjectProperty ;
   vs:term_status "stable" ;
 .
-loin:hasDocumentSpecification
+loin:hasDocumentFormat
   rdf:type owl:ObjectProperty ;
-  rdfs:comment "The object property relates the document specifications with a document according to ISO 7817-3"@en ;
-  rdfs:domain loin:RequiredDocument ;
-  rdfs:label "has documentaton specification"@en ;
-  rdfs:range loin:DocumentSpecification ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "Date "@en ;
+  rdfs:label "Format Version "@de ;
   rdfs:subPropertyOf owl:topObjectProperty ;
-  vs:term_status "stable" ;
 .
 loin:hasDocumentation
   rdf:type owl:ObjectProperty ;
@@ -1643,6 +1682,16 @@ loin:hasDocumentation
   rdfs:range loin:Documentation ;
   rdfs:subPropertyOf loin:hasInformation ;
   vs:term_status "stable" ;
+.
+loin:hasFormatSpecification
+  rdf:type owl:ObjectProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:domain loin:DocumentFormat ;
+  rdfs:label "Date "@en ;
+  rdfs:label "Format Version "@de ;
+  rdfs:range <https://w3id.org/tempo#ReferenceType> ;
+  rdfs:subPropertyOf loin:hasReferenceType ;
 .
 loin:hasGeoReferencing
   rdf:type owl:ObjectProperty ;
@@ -1732,21 +1781,6 @@ loin:hasIntendedUse
   rdfs:range <https://w3id.org/tempo#IntendedUse> ;
   rdfs:subPropertyOf owl:topObjectProperty ;
   owl:equivalentProperty <https://w3id.org/tempo#hasIntendedUse> ;
-.
-loin:hasLocation
-  rdf:type owl:DatatypeProperty ;
-  rdfs:domain loin:Location ;
-  rdfs:label "has location"@en ;
-  rdfs:range [
-      rdf:type rdfs:Datatype ;
-      owl:oneOf (
-          "NotRequested"
-          "Absolute"
-          "Relative"
-        ) ;
-    ] ;
-  rdfs:subPropertyOf owl:topDataProperty ;
-  vs:term_status "stable" ;
 .
 loin:hasModelCoordinateSystem
   rdf:type owl:ObjectProperty ;
@@ -1882,8 +1916,10 @@ loin:hasThresholdDimension
   rdf:type owl:ObjectProperty ;
   rdfs:comment "TBD "@de ;
   rdfs:comment "TBD "@en ;
+  rdfs:domain loin:ShapeInfluence ;
   rdfs:label "has Threshold Dimension"@de ;
   rdfs:label "has Threshold Dimension"@en ;
+  rdfs:range loin:ThresholdDimension ;
   rdfs:subPropertyOf owl:topObjectProperty ;
 .
 loin:hasType
@@ -2057,6 +2093,16 @@ loin:parametricBehaviour
   rdfs:subPropertyOf owl:topDataProperty ;
   vs:term_status "stable" ;
 .
+loin:placeholder
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:domain loin:GeometricalInformation ;
+  rdfs:label "placeholder"@de ;
+  rdfs:label "placeholder"@en ;
+  rdfs:range xsd:boolean ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
 loin:purpose
   rdf:type owl:DatatypeProperty ;
   rdfs:label "purpose"@en ;
@@ -2081,6 +2127,15 @@ loin:receivingActor
   rdfs:range xsd:string ;
   rdfs:subPropertyOf owl:topDataProperty ;
 .
+loin:referenceObject
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "TBD "@de ;
+  rdfs:comment "TBD "@en ;
+  rdfs:label "reference Object"@de ;
+  rdfs:label "reference Object"@en ;
+  rdfs:range xsd:string ;
+  rdfs:subPropertyOf owl:topDataProperty ;
+.
 loin:region
   rdf:type owl:DatatypeProperty ;
   rdfs:comment "TBD"@de ;
@@ -2095,6 +2150,21 @@ loin:relative
   rdf:type loin:Location ;
   rdfs:comment "Relative, an example of location according to notes of geometrical information specification for information need in BS EN 17412-1 (2020)"@en ;
   rdfs:label "relative location"@en ;
+  vs:term_status "stable" ;
+.
+loin:relativeOrAbsolute
+  rdf:type owl:DatatypeProperty ;
+  rdfs:domain loin:Location ;
+  rdfs:label "relative or absolute"@en ;
+  rdfs:range [
+      rdf:type rdfs:Datatype ;
+      owl:oneOf (
+          "NotDefined"
+          "Absolute"
+          "Relative"
+        ) ;
+    ] ;
+  rdfs:subPropertyOf owl:topDataProperty ;
   vs:term_status "stable" ;
 .
 loin:requested
@@ -2210,6 +2280,14 @@ loin:two-dimensional
   rdfs:comment "Two-dimensional, an example of dimensionality from a geometrical information specification for information need according to BS EN 17412-1 (2020)"@en ;
   rdfs:label "two-dimensional"@en ;
   vs:term_status "stable" ;
+.
+loin:type
+  rdf:type owl:DatatypeProperty ;
+  rdfs:comment "type"@de ;
+  rdfs:comment "type"@en ;
+  rdfs:label "type"@de ;
+  rdfs:label "type"@en ;
+  rdfs:subPropertyOf owl:topDataProperty ;
 .
 loin:unitScale
   rdf:type owl:DatatypeProperty ;
