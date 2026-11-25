@@ -777,29 +777,6 @@ loin:Location
     ] ;
   vs:term_status "stable" ;
 .
-loin:Mapping
-  rdf:type owl:Class ;
-  rdfs:comment "Element to define mappings between definitions in the LOINxml and concrete implementations elsewhere."@en ;
-  rdfs:comment "Element zur Definition von Zuordnungen zwischen Definitionen in der LOINxml und konkreten Implementierungen an anderer Stelle."@de ;
-  rdfs:label "Mapping"@en ;
-  rdfs:label "Zuordnung"@de ;
-  rdfs:subClassOf owl:Thing ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:cardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onProperty loin:descriptionInLanguage ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-      owl:onProperty loin:hasTargetReference ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-      owl:onProperty loin:hasTargetReference ;
-    ] ;
-.
 loin:ModelCoordinateSystem
   rdf:type owl:Class ;
   rdfs:comment "TBD "@en ;
@@ -893,19 +870,6 @@ loin:Numbering
   rdfs:label "Numbering of an item in a breakdown structure" ;
   vs:term_status "stable" ;
 .
-loin:ObjectType
-  rdf:type rdfs:Class ;
-  rdfs:comment "Erweiterung des tempo:ObjectType um das Element MappedToSchemaElement."@de ;
-  rdfs:comment "Extension of the tempo:ObjectType to include the MappedToSchemaElement element."@en ;
-  rdfs:label "ObjectType"@en ;
-  rdfs:label "Objekttyp"@de ;
-  rdfs:subClassOf <https://w3id.org/tempo#ObjectType> ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-      owl:onProperty loin:hasMapping ;
-    ] ;
-.
 loin:OntologyDataDefinition
   rdf:type owl:Class ;
   rdfs:comment "Ontology data definition is an extension of BS EN 17412-1 (2020). It is used to specify the alphanumerical information according to a published or customized ontology"@en ;
@@ -977,19 +941,6 @@ loin:Prerequisites
       owl:onDataRange <https://w3id.org/tempo#GUIDType> ;
       owl:onProperty <https://w3id.org/tempo#conceptGUID> ;
       owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-    ] ;
-.
-loin:Property
-  rdf:type rdfs:Class ;
-  rdfs:comment "Erweiterung der tempo:Property um das Element MappedToSchemaElement."@de ;
-  rdfs:comment "Extension of the tempo:Property to include the MappedToSchemaElement element."@en ;
-  rdfs:label "Merkmal"@de ;
-  rdfs:label "Property"@en ;
-  rdfs:subClassOf <https://w3id.org/tempo#Property> ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:minCardinality "0"^^xsd:nonNegativeInteger ;
-      owl:onProperty loin:hasMapping ;
     ] ;
 .
 loin:ProvidingActor
@@ -1831,14 +1782,6 @@ loin:hasIntendedUse
   rdfs:subPropertyOf owl:topObjectProperty ;
   owl:equivalentProperty <https://w3id.org/tempo#hasIntendedUse> ;
 .
-loin:hasMapping
-  rdf:type owl:ObjectProperty ;
-  rdfs:comment "TBD "@de ;
-  rdfs:comment "TBD "@en ;
-  rdfs:label "has Mapped To Schema Element"@de ;
-  rdfs:label "has Mapped To Schema Element"@en ;
-  rdfs:subPropertyOf owl:topObjectProperty ;
-.
 loin:hasModelCoordinateSystem
   rdf:type owl:ObjectProperty ;
   rdfs:comment "TBD "@en ;
@@ -1968,14 +1911,6 @@ loin:hasSpecificationPerObjectType
   rdfs:range loin:SpecificationPerObjectType ;
   rdfs:subPropertyOf owl:topObjectProperty ;
   vs:term_status "stable" ;
-.
-loin:hasTargetReference
-  rdf:type owl:ObjectProperty ;
-  rdfs:comment "Ressourcenadresse für Mapping-Information"@de ;
-  rdfs:comment "resource address for mapping information"@en ;
-  rdfs:label "has Target Reference"@en ;
-  rdfs:label "hat Target Referenz"@de ;
-  rdfs:subPropertyOf loin:hasReferenceType ;
 .
 loin:hasThresholdDimension
   rdf:type owl:ObjectProperty ;

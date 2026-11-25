@@ -148,12 +148,6 @@ tempo:ConceptType
       rdf:type owl:Restriction ;
       owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
       owl:onClass tempo:ReferenceType ;
-      owl:onProperty tempo:hasDictionary ;
-    ] ;
-  rdfs:subClassOf [
-      rdf:type owl:Restriction ;
-      owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
-      owl:onClass tempo:ReferenceType ;
       owl:onProperty tempo:hasReplacedObjects ;
     ] ;
   rdfs:subClassOf [
@@ -213,6 +207,12 @@ tempo:ConceptType
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
       owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass tempo:ReferenceType ;
+      owl:onProperty tempo:hasDictionary ;
+    ] ;
+  rdfs:subClassOf [
+      rdf:type owl:Restriction ;
+      owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
       owl:onDataRange rdf:langString ;
       owl:onProperty tempo:definitionInLanguage ;
     ] ;
@@ -242,10 +242,9 @@ tempo:ConceptType
     ] ;
 .
 tempo:DataTemplate
-  rdf:type owl:Class ;
+  rdf:type rdfs:Class ;
   rdfs:comment "Data template is a kind of subject that can be assigned to an object type, and can contain other data templates, groups of properties and/or properties"@en ;
   rdfs:label "Data template"@en ;
-  rdfs:subClassOf owl:Thing ;
   rdfs:subClassOf tempo:SubjectType ;
   rdfs:subClassOf [
       rdf:type owl:Restriction ;
